@@ -1,0 +1,43 @@
+# === Переменные окружения и секреты ===
+.env
+.env.*
+!.env.example
+
+# === Локальные файлы хранилища и резервные копии ===
+*.pslckr
+*.pslckr.*
+*.bak
+
+# === Rust / Cargo ===
+/target/
+**/*.rs.bk
+*.pdb
+
+# === Python и виртуальные окружения ===
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.venv-win/
+venv/
+env/
+*.egg-info/
+.eggs/
+.pytest_cache/
+.ruff_cache/
+
+# === Скомпилированные модули Maturin (собираются заново при билде) ===
+python/locker_app/_core*.so
+python/locker_app/_core*.pyd
+python/locker_app/_core*.dylib
+
+# === PyInstaller (PassLocker.spec остаётся в репозитории) ===
+/build/
+/dist/
+*.manifest
+
+# === IDE и системные файлы ===
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

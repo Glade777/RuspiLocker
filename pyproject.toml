@@ -1,0 +1,20 @@
+[build-system]
+requires = ["maturin>=1.8,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "locker-app"
+version = "0.1.0"
+description = "Local-first cross-platform password and passkey manager"
+requires-python = ">=3.11"
+dependencies = [
+    "PySide6-Essentials>=6.8.0",
+    "keyring>=25.5.0",
+    "platformdirs>=4.3.0",
+]
+
+[tool.maturin]
+manifest-path = "Cargo.toml"
+python-source = "python"
+module-name = "locker_app._core"
+features = ["pyo3/extension-module"]

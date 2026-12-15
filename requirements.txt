@@ -1,0 +1,15 @@
+# GUI
+PySide6-Essentials>=6.8.0
+
+# Доступ к системному хранилищу ключей (Win Credential Manager / macOS Keychain / Secret Service)
+keyring>=25.5.0
+
+# Кроссплатформенные пути к директориям данных ОС
+platformdirs>=4.3.0
+
+# Сборка Rust-расширения в Python-окружение
+maturin>=1.8.0
+
+# Инструменты разработки и тестирования
+pytest>=8.3.0
+ruff>=0.9.0
