@@ -1,6 +1,11 @@
 # -*- mode: python ; coding: utf-8 -*-
 
+import importlib.util
 from PyInstaller.utils.hooks import collect_dynamic_libs, collect_submodules
+
+core_spec = importlib.util.find_spec("locker_app._core")
+if core_spec is None or core_spec.origin is None:
+    raise RuntimeError("Compiled Rust module 'locker_app._core' not found in Python environment")
 
 hidden_imports = [
     "locker_app._core",
@@ -10,11 +15,12 @@ hidden_imports = [
 
 binaries = [
     *collect_dynamic_libs("locker_app"),
+    (core_spec.origin, "locker_app"),
 ]
 
 a = Analysis(
     ["python/locker_app/main.py"],
-    pathex=["python"],
+    pathex=[],
     binaries=binaries,
     datas=[],
     hiddenimports=hidden_imports,
