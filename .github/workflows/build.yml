@@ -42,7 +42,9 @@ jobs:
           pip install -r requirements.txt
 
       - name: Build Rust core (maturin)
-        run: maturin develop --release
+        run: |
+          maturin build --release --out wheels
+          python -c "import glob, subprocess, sys; subprocess.check_call([sys.executable, '-m', 'pip', 'install', '--force-reinstall', *glob.glob('wheels/*.whl')])"
 
       - name: Package executable (PyInstaller)
         run: pyinstaller --clean --noconfirm PassLocker.spec
